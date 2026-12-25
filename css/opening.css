@@ -1,0 +1,13 @@
+/* Opening artworks on the loading screen. js/openers.js sets the crops and the logo's place; this file is the finish. */
+#load{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#art,#art .op-shot,#art .op-pane,#art .op-hold,#art .op-lean{position:absolute;inset:0;overflow:hidden}#art{pointer-events:none}#art .op-hold,#art .op-shot{overflow:visible}#art .op-pane{background:var(--ink)}
+#art img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;will-change:transform;backface-visibility:hidden}
+#art .op-strip{position:absolute;top:-1%;bottom:-1%;overflow:hidden;transform:skewX(-12deg);border-left:5px solid var(--lime);background:var(--ink);will-change:transform}#art .op-strip .op-lean{right:auto;transform:skewX(12deg);overflow:visible}
+#art .op-slide{position:absolute;left:0;right:0;will-change:transform}#art .op-edge{position:absolute;inset:0;background:var(--lime)}
+#art .op-slab{position:absolute;z-index:5;top:-2%;bottom:-2%;left:-30%;width:160%;transform:translateX(-115%) skewX(-12deg);background:var(--ink)}#art .op-slab.op-lime{background:var(--lime)}
+/* the ground under the logo goes to ink so the bar and its text always read */
+#load::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .7s .7s;background:radial-gradient(62% 84% at var(--sx,0%) 104%,rgba(17,21,29,.94),rgba(17,21,29,.66) 42%,rgba(17,21,29,0) 78%),linear-gradient(to top,rgba(17,21,29,.62),rgba(17,21,29,0) 26%)}#load.op-lit::after{opacity:1}#load.op-tall::after{display:none}
+#load .m{z-index:2}#load h1{margin-bottom:14px}#load .tr{height:14px;margin-bottom:8px}#load p{font:700 15px/20px "Barlow Condensed",Barlow,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:0;overflow-wrap:anywhere}
+#load .tr,#load p{animation:lg-in .4s .15s both}
+#load.op-wait .lg,#load.op-wait .lg *{animation-play-state:paused}
+#load .rush{transition:opacity .5s}#load.op-lit:not(.op-tall) .rush{opacity:0}
